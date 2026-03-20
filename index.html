@@ -6,26 +6,24 @@
     <title>Recycle Rush: Ultimate Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+   
     <style>
         /* --- 1. CORE & RESET --- */
         * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
-        body { 
-            width: 100vw; height: 100vh; overflow: hidden; 
-            font-family: 'Poppins', sans-serif; 
-            background: #222; 
-            position: fixed; 
+        body {
+            width: 100vw; height: 100vh; overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #222;
+            position: fixed;
         }
-
         /* --- 2. ENVIRONMENT --- */
         .parallax-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        
-        #sky { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+       
+        #sky {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, #4a148c, #7b1fa2, #ff5252, #ffca28);
             z-index: 0;
         }
-
         #sun {
             position: absolute; bottom: 35%; left: 50%; transform: translateX(-50%);
             width: 350px; height: 350px;
@@ -34,9 +32,8 @@
             box-shadow: 0 0 100px rgba(255, 235, 59, 0.6);
             opacity: 0.9; z-index: 1;
         }
-        
+       
         .layer { position: absolute; left: 0; width: 200%; background-repeat: repeat-x; will-change: transform; pointer-events: none; }
-
         /* --- ANIMATED BIRDS --- */
         .bird-group {
             position: absolute; top: 15%; left: -10%;
@@ -44,18 +41,16 @@
             z-index: 2; opacity: 0.8;
             display: flex; gap: 20px;
         }
-        
-        .bird { 
-            font-size: 1.5rem; color: #1a1a1a; 
+       
+        .bird {
+            font-size: 1.5rem; color: #1a1a1a;
             animation: flap 0.8s ease-in-out infinite alternate;
             transform-origin: center;
         }
         .bird:nth-child(2) { animation-delay: 0.2s; margin-top: 15px; }
         .bird:nth-child(3) { animation-delay: 0.4s; margin-top: -10px; }
-
         @keyframes flyAcross { 0% { transform: translateX(0) translateY(0); } 100% { transform: translateX(120vw) translateY(40px); } }
         @keyframes flap { 0% { transform: scaleY(1) translateY(0); } 100% { transform: scaleY(0.6) translateY(5px); } }
-
         /* City */
         #city {
             bottom: 0px; height: 420px; opacity: 1; z-index: 3;
@@ -63,15 +58,13 @@
             animation: scroll 45s linear infinite;
         }
         @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
         /* --- 3. UI --- */
         #ui-layer {
             position: absolute; top: 0; left: 0; width: 100%; padding: 20px;
             z-index: 100; pointer-events: none; display: flex; justify-content: space-between;
         }
-        
+       
         .hud-group { display: flex; gap: 10px; }
-
         .hud-pill {
             background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(8px);
@@ -81,14 +74,13 @@
             display: flex; gap: 10px; align-items: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
-        .heart { color: #ff1744; transition: transform 0.2s, color 0.2s; } 
+        .heart { color: #ff1744; transition: transform 0.2s, color 0.2s; }
         .heart.dead { color: #444; transform: scale(0.8); }
-        
+       
         #level-badge {
             background: linear-gradient(135deg, #ff9800, #f57c00);
             border: none;
         }
-
         /* --- FACT BAR --- */
         #fact-bar {
             position: absolute; bottom: 230px; left: 50%; transform: translateX(-50%);
@@ -104,20 +96,18 @@
         #fact-text { font-size: 0.9rem; font-weight: 600; color: #333; line-height: 1.3; }
         .fact-bad { border: 2px solid #ff5252; background: #ffebee !important; }
         .fact-bad #fact-icon { color: #d32f2f !important; }
-
         /* --- MODALS --- */
         .modal {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(20, 10, 30, 0.6); 
+            background: rgba(20, 10, 30, 0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            z-index: 200; display: flex; flex-direction: column; 
+            z-index: 200; display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             transition: opacity 0.4s ease; padding: 20px; text-align: center;
             box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
         }
         .hidden { opacity: 0; pointer-events: none; visibility: hidden; }
-
         /* --- GAME TITLE --- */
         .game-title {
             display: flex; flex-direction: column; align-items: center;
@@ -125,14 +115,12 @@
             transform: rotate(-3deg);
             animation: breathe 3s ease-in-out infinite;
         }
-
         .title-top {
             font-size: 3.5rem; line-height: 0.8; font-style: italic; font-weight: 900;
             color: white; text-transform: uppercase; letter-spacing: 5px;
             text-shadow: 3px 3px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
             z-index: 2;
         }
-
         .title-bottom {
             font-size: 7rem; line-height: 0.9; font-weight: 900;
             text-transform: uppercase; font-style: italic;
@@ -144,10 +132,8 @@
             transform: skewX(-10deg);
             z-index: 1; margin-top: -15px;
         }
-
         @keyframes breathe { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.05); } }
         @keyframes gradientMove { to { background-position: 200% center; } }
-
         /* --- LEADERBOARD & INPUT STYLES --- */
         .leaderboard-container {
             width: 100%; max-width: 400px;
@@ -157,12 +143,10 @@
             padding: 15px;
             border: 1px solid rgba(255,255,255,0.1);
         }
-
         .lb-title {
             color: #ffd700; font-size: 1.2rem; font-weight: 800; text-transform: uppercase;
             margin-bottom: 10px; letter-spacing: 1px;
         }
-
         .lb-row {
             display: flex; justify-content: space-between;
             padding: 8px 12px;
@@ -173,14 +157,12 @@
         }
         .lb-row.header { background: transparent; color: rgba(255,255,255,0.5); font-size: 0.8rem; }
         .lb-row:nth-child(2) { background: rgba(255, 215, 0, 0.2); border: 1px solid rgba(255,215,0,0.3); } /* 1st place */
-
         /* Input Form */
         #highscore-form {
             display: flex; flex-direction: column; gap: 10px;
             width: 100%; max-width: 300px;
             margin-bottom: 20px;
         }
-
         .name-input {
             padding: 12px; border-radius: 8px; border: none;
             background: rgba(255,255,255,0.9);
@@ -189,7 +171,6 @@
             outline: none; border: 3px solid transparent;
         }
         .name-input:focus { border-color: #ffd700; }
-
         .btn-save {
             background: #4caf50; color: white; padding: 10px;
             border: none; border-radius: 8px;
@@ -197,26 +178,22 @@
             box-shadow: 0 4px 0 #2e7d32;
         }
         .btn-save:active { transform: translateY(4px); box-shadow: none; }
-
-
         /* --- CREDITS STYLING --- */
         .credits-container {
             margin-top: 30px;
             width: 100%; max-width: 500px;
         }
-        
+       
         .credits-header {
             color: rgba(255,255,255,0.8);
             font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
             margin-bottom: 10px; font-weight: 600;
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
-
         .credits-grid {
             display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
             width: 100%;
         }
-
         .credit-card {
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -228,44 +205,40 @@
             backdrop-filter: blur(5px);
         }
         .credit-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
-
         .credit-icon {
             width: 35px; height: 35px; border-radius: 50%;
             background: rgba(0,0,0,0.3); color: #ffd700;
             display: flex; align-items: center; justify-content: center;
             font-size: 0.9rem; flex-shrink: 0;
         }
-
         .credit-info { display: flex; flex-direction: column; overflow: hidden; }
         .credit-name { color: #fff; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
         .credit-role { color: rgba(255,255,255,0.6); font-size: 0.55rem; text-transform: uppercase; font-weight: 600; line-height: 1.1; margin-top:2px;}
-
         /* --- ACTION BUTTON --- */
         .btn-mode {
             padding: 15px 40px;
             font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 900;
             text-transform: uppercase; letter-spacing: 2px;
             border: none; border-radius: 50px; cursor: pointer; color: white;
-            box-shadow: 0 0 20px rgba(0, 198, 255, 0.6), inset 0 2px 0 rgba(255,255,255,0.4); 
+            box-shadow: 0 0 20px rgba(0, 198, 255, 0.6), inset 0 2px 0 rgba(255,255,255,0.4);
             transition: transform 0.1s, box-shadow 0.2s;
             background: linear-gradient(135deg, #00c6ff, #0072ff);
             animation: pulseBtn 2s infinite;
             margin-bottom: 20px;
         }
         .btn-mode:active { transform: scale(0.95); animation: none; }
-        
+       
         @keyframes pulseBtn {
             0% { box-shadow: 0 0 20px rgba(0, 198, 255, 0.6); }
             50% { box-shadow: 0 0 40px rgba(0, 198, 255, 1); }
             100% { box-shadow: 0 0 20px rgba(0, 198, 255, 0.6); }
         }
-        
+       
         /* --- GAME ITEMS --- */
         #game-area { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; }
-
-        .item-card { 
+        .item-card {
             position: absolute; width: 95px; height: 115px;
-            background: white; border-radius: 12px; 
+            background: white; border-radius: 12px;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             cursor: grab; z-index: 20; transform: translate(-50%, -50%);
@@ -273,25 +246,24 @@
             transition: transform 0.1s;
         }
         .item-icon { font-size: 2.8rem; margin-bottom: 5px; }
-        .item-label { 
-            font-size: 0.75rem; font-weight: 800; text-transform: uppercase; 
+        .item-label {
+            font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
             background: #222; color: white; padding: 3px 10px; border-radius: 20px;
         }
-        .item-card.dragging { 
-            transform: translate(-50%, -50%) scale(1.15) rotate(5deg) !important; 
+        .item-card.dragging {
+            transform: translate(-50%, -50%) scale(1.15) rotate(5deg) !important;
             z-index: 999; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
-
         /* --- BINS --- */
         #bins-container {
             position: absolute; bottom: 0; left: 0; width: 100%; height: 200px;
-            display: flex; align-items: flex-end; justify-content: center; 
-            gap: 0; padding: 0 10px; z-index: 15; 
+            display: flex; align-items: flex-end; justify-content: center;
+            gap: 0; padding: 0 10px; z-index: 15;
         }
         .bin {
-            flex: 1; height: 100%; 
+            flex: 1; height: 100%;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             border-radius: 0; border-top: 8px solid rgba(255,255,255,0.2);
             box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
@@ -299,28 +271,26 @@
         .bin:first-child { border-top-left-radius: 20px; }
         .bin:last-child { border-top-right-radius: 20px; }
         .bin:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.1); }
-        
-        .bin i { 
-            font-size: 3rem; color: rgba(255,255,255,0.95); margin-bottom: 8px; 
+       
+        .bin i {
+            font-size: 3rem; color: rgba(255,255,255,0.95); margin-bottom: 8px;
             transition: transform 0.2s;
         }
         .bin-text { font-size: 1rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.9); }
-        
+       
         /* Bin Interaction States */
-        .bin.highlight { 
-            height: 110%; filter: brightness(1.2); 
+        .bin.highlight {
+            height: 110%; filter: brightness(1.2);
             z-index: 20; border-radius: 20px 20px 0 0;
             box-shadow: 0 -10px 30px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.1);
         }
         .bin.highlight i { transform: scale(1.3); }
-
         .floating-text {
             position: absolute; color: #fff; font-weight: 900; font-size: 2rem;
             text-shadow: 0 4px 10px rgba(0,0,0,0.3); pointer-events: none; z-index: 1000;
             animation: floatUp 0.8s forwards;
         }
         @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(1.2); } }
-
         /* --- SCREEN SHAKE FX --- */
         .shake { animation: shakeAnim 0.4s cubic-bezier(.36,.07,.19,.97) both; }
         @keyframes shakeAnim {
@@ -334,7 +304,6 @@
             background: radial-gradient(circle, transparent 50%, rgba(255,0,0,0.5) 100%);
             opacity: 0; pointer-events: none; z-index: 500; transition: opacity 0.1s;
         }
-
         /* --- LOADING SCREEN (ADDED) --- */
         #loading-screen {
             z-index: 300;
@@ -357,7 +326,6 @@
     </style>
 </head>
 <body>
-
     <div class="parallax-container">
         <div id="sky"></div>
         <div id="sun"></div>
@@ -368,9 +336,8 @@
         </div>
         <div id="city" class="layer"></div>
     </div>
-
     <div id="damage-flash" class="damage-overlay"></div>
-    
+   
     <div id="ui-layer">
         <div class="hud-group">
             <div class="hud-pill">
@@ -388,12 +355,10 @@
             <i class="fas fa-heart heart" id="h3"></i>
         </div>
     </div>
-
     <div id="fact-bar" class="hidden">
         <i id="fact-icon" class="fas fa-info-circle"></i>
         <span id="fact-text">Welcome! Sort items to learn recycling facts.</span>
     </div>
-
     <!-- LOADING SCREEN -->
     <div id="loading-screen" class="modal hidden">
         <canvas id="loading-canvas"></canvas>
@@ -402,24 +367,20 @@
             <span class="title-bottom">RUSH</span>
         </div>
     </div>
-
     <div id="menu-screen" class="modal">
         <div class="game-title">
             <span class="title-top">Recycle</span>
             <span class="title-bottom">RUSH</span>
         </div>
-
         <button class="btn-mode btn-start" onclick="startWithLoading()">
             <i class="fas fa-play"></i> PLAY GAME
         </button>
-
         <div class="leaderboard-container">
             <div class="lb-title">Top 3 Players</div>
             <div id="menu-leaderboard-list">
                 <div class="lb-row header"><span style="width:100%; text-align:center">No scores yet!</span></div>
             </div>
         </div>
-
         <div class="credits-container">
             <div class="credits-header">Development Team</div>
             <div class="credits-grid">
@@ -427,40 +388,39 @@
                     <div class="credit-icon"><i class="fas fa-code"></i></div>
                     <div class="credit-info">
                         <span class="credit-name">Lucas Toole</span>
-                        <span class="credit-role">Lead Code</span>
+                        <span class="credit-role">Used Ai To “code”</span>
                     </div>
                 </div>
                 <div class="credit-card">
                     <div class="credit-icon"><i class="fas fa-bullhorn"></i></div>
                     <div class="credit-info">
                         <span class="credit-name">Nathan Hatfield</span>
-                        <span class="credit-role">Advertisement</span>
+                        <span class="credit-role">did nothing to the code, did slides</span>
                     </div>
                 </div>
                 <div class="credit-card">
                     <div class="credit-icon"><i class="fas fa-hands-helping"></i></div>
                     <div class="credit-info">
                         <span class="credit-name">Everett Pursell</span>
-                        <span class="credit-role">Supporter and Side Coder</span>
+                        <span class="credit-role">Supporter and helped give ideas to feed ai</span>
                     </div>
                 </div>
                 <div class="credit-card">
                     <div class="credit-icon"><i class="fas fa-ad"></i></div>
                     <div class="credit-info">
                         <span class="credit-name">Nathan Marble</span>
-                        <span class="credit-role">Marketing</span>
+                        <span class="credit-role">said some weird stuff?</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
     <div id="game-over-screen" class="modal hidden" style="background: radial-gradient(circle, rgba(0,0,0,0.9) 0%, #000 100%);">
         <h1 style="font-size:3rem; margin-bottom:5px; color:white;">Game Over!</h1>
         <div style="font-size: 4rem; font-weight: 900; color: #ffd700; margin-bottom: 5px;">
             <span id="final-score">0</span>
         </div>
-        
+       
         <div id="new-highscore-box" class="hidden">
             <div style="color: #00e676; font-weight:800; font-size:1.5rem; margin-bottom:10px;">NEW HIGH SCORE!</div>
             <div id="highscore-form">
@@ -468,7 +428,6 @@
                 <button class="btn-save" onclick="saveScore()">SAVE SCORE</button>
             </div>
         </div>
-
         <div id="gameover-leaderboard-box" class="leaderboard-container hidden">
             <div class="lb-title">Hall of Fame</div>
             <div class="lb-row header">
@@ -477,16 +436,14 @@
             <div id="go-leaderboard-list">
                 </div>
         </div>
-
         <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px; max-width: 80%; margin-top:20px;">
             <strong style="color: #4fc3f7; display: block; margin-bottom: 5px;">Eco Tip:</strong>
             <span id="end-tip" style="color: white; font-size: 0.9rem;"></span>
         </div>
         <button class="btn-mode btn-start" onclick="showMenu()" style="max-width:200px; padding:10px 30px; font-size:1rem;">Main Menu</button>
     </div>
-
     <div id="game-area"></div>
-    
+   
     <div id="bins-container" class="hidden">
         <div class="bin" id="bin-recycle" data-type="recycle">
             <i class="fas fa-recycle"></i><span class="bin-text">Recycle</span>
@@ -498,7 +455,6 @@
             <i class="fas fa-trash-alt"></i><span class="bin-text">Trash</span>
         </div>
     </div>
-
     <!-- Shader source for loading screen -->
     <script type="x-shader/x-fragment" id="loading-shader">#version 300 es
 /*********
@@ -520,66 +476,65 @@ uniform vec2 wheel;
 #define hue(a) (.5+.5*cos(PI*(a)-vec3(1,.5,.5)*PI))
 #define PI radians(180.)
 float box(vec2 p, float s, float r) {
-	p=abs(p)-s+r;
-	return length(max(p,.0))+min(.0,max(p.x,p.y))-r;
+p=abs(p)-s+r;
+return length(max(p,.0))+min(.0,max(p.x,p.y))-r;
 }
 vec3 pattern(vec2 uv, float tc, float ta) {
-	vec2 o=vec2(2.5,1.5);
-	vec2 p=uv*1.5, id=clamp(.5+round(p/.25-.5),-o,o);
-	p-=clamp(.5+round(p/.25-.5),-o,o)*.25;
-	float d=box(p,.1,.003);
-	vec3 col=vec3(0);
-	id=vec2(-id.x,-id.y);
-	float k=3., t=mod(ta*k,20.);
-	float e=SE(d,.0);
-	col+=hue(PI/2.+floor(tc))*e;
-	if (t > 5. && t <= 15.) {
-		float tt=floor(mod((ta*k-5.)*3.5,35.));
-		vec2 q=abs(id);
-		col*=tt>=floor(q.x+q.y)?1.:.125;
-	} else if (t > 15.) {
-		float tt=floor(mod((ta*k-20.)*5.,25.));
-		vec2 q=abs(id);
-		col*=tt>=floor(q.x+q.y)?.125:1.;
-	} else {
-		float tt=floor(mod(ta*k*6.,30.));
-		vec2 q=id+o+.5;
-		col*=tt>=floor(q.x+q.y*(R.x>R.y?6.:4.))?1.:.125;
-	}
-	return col;
+vec2 o=vec2(2.5,1.5);
+vec2 p=uv*1.5, id=clamp(.5+round(p/.25-.5),-o,o);
+p-=clamp(.5+round(p/.25-.5),-o,o)*.25;
+float d=box(p,.1,.003);
+vec3 col=vec3(0);
+id=vec2(-id.x,-id.y);
+float k=3., t=mod(ta*k,20.);
+float e=SE(d,.0);
+col+=hue(PI/2.+floor(tc))*e;
+if (t > 5. && t <= 15.) {
+float tt=floor(mod((ta*k-5.)*3.5,35.));
+vec2 q=abs(id);
+col*=tt>=floor(q.x+q.y)?1.:.125;
+} else if (t > 15.) {
+float tt=floor(mod((ta*k-20.)*5.,25.));
+vec2 q=abs(id);
+col*=tt>=floor(q.x+q.y)?.125:1.;
+} else {
+float tt=floor(mod(ta*k*6.,30.));
+vec2 q=id+o+.5;
+col*=tt>=floor(q.x+q.y*(R.x>R.y?6.:4.))?1.:.125;
+}
+return col;
 }
 void divide(inout vec2 p) {
-	p.x=mod(p.x*2.+.5,2.)-1.;
-	p.y-=clamp(round(p.y),.0,6.);
+p.x=mod(p.x*2.+.5,2.)-1.;
+p.y-=clamp(round(p.y),.0,6.);
 }
 void main() {
-	vec2 uv=(FC-.5*R)/MN;
-	if (R.y<R.x) {
-		uv=uv.yx;
-	}
-	vec3 col=vec3(0);
-	float
-	g=R.y<R.x?abs(uv.y)*.25:.0, k=clamp(dot(g,g),.0,1.),
-	f=.2, t=f*T, tt=T*.5, wy=-wheel.y/MN;
-	uv*=.5;
-	vec2
-	p=vec2(uv.x-k,0.75)/abs(uv.y)-vec2(0.0+t*1.00-wy*1.00,-1.),
-	q=vec2(uv.x-k,1.25)/abs(uv.y)-vec2(1.0+t*0.50-wy*0.50,+1.),
-	r=vec2(uv.x-k,1.50)/abs(uv.y)-vec2(2.0+t*0.25-wy*0.25,+1.);
-	divide(p); divide(q); divide(r);
-	col+=pattern(p,t,tt);
-	col+=pattern(q,t+(PI/2.)*f,tt+.2);
-	col+=pattern(r,t+PI*f,tt+.4);
-	col/=1.+exp(-col);
-	col=pow(col,vec3(.4545));
-	col=mix(vec3(0),col,min(time*.3,1.));
-	// vignette
-	uv=FC/R;
-	float vig=uv.x*uv.y*(1.-uv.x)*(1.-uv.y);
-	col=mix(col,col*col*.1,S(1.,.0,pow(vig*25.,.3)));
+vec2 uv=(FC-.5*R)/MN;
+if (R.y<R.x) {
+uv=uv.yx;
+}
+vec3 col=vec3(0);
+float
+g=R.y<R.x?abs(uv.y)*.25:.0, k=clamp(dot(g,g),.0,1.),
+f=.2, t=f*T, tt=T*.5, wy=-wheel.y/MN;
+uv*=.5;
+vec2
+p=vec2(uv.x-k,0.75)/abs(uv.y)-vec2(0.0+t*1.00-wy*1.00,-1.),
+q=vec2(uv.x-k,1.25)/abs(uv.y)-vec2(1.0+t*0.50-wy*0.50,+1.),
+r=vec2(uv.x-k,1.50)/abs(uv.y)-vec2(2.0+t*0.25-wy*0.25,+1.);
+divide(p); divide(q); divide(r);
+col+=pattern(p,t,tt);
+col+=pattern(q,t+(PI/2.)*f,tt+.2);
+col+=pattern(r,t+PI*f,tt+.4);
+col/=1.+exp(-col);
+col=pow(col,vec3(.4545));
+col=mix(vec3(0),col,min(time*.3,1.));
+// vignette
+uv=FC/R;
+float vig=uv.x*uv.y*(1.-uv.x)*(1.-uv.y);
+col=mix(col,col*col*.1,S(1.,.0,pow(vig*25.,.3)));
   O=vec4(col,1);
 }</script>
-
     <script>
         // --- DATASET ---
         const ITEMS = [
@@ -593,7 +548,6 @@ void main() {
             { type: 'recycle', icon: 'fas fa-envelope', label: 'Mail', fact: 'Junk mail and envelopes are recyclable.', wrong: 'Paper mail goes in the blue bin.' },
             { type: 'recycle', icon: 'fas fa-cube', label: 'Milk Jug', fact: 'HDPE plastic (Milk Jugs) is very valuable.', wrong: 'Milk jugs are highly recyclable.' },
             { type: 'recycle', icon: 'fas fa-box', label: 'Cereal Box', fact: 'Paperboard boxes are great for recycling.', wrong: 'Cereal boxes are paperboard. Recycle!' },
-
             // ORGANIC / COMPOST
             { type: 'organic', icon: 'fas fa-leaf', label: 'Leaves', fact: 'Leaves turn into nutrient-rich soil.', wrong: 'Yard waste feeds the earth.' },
             { type: 'organic', icon: 'fas fa-apple-alt', label: 'Food Scrap', fact: 'Food in landfills creates methane gas.', wrong: 'Food rots into dirt (Compost).' },
@@ -605,7 +559,6 @@ void main() {
             { type: 'organic', icon: 'fas fa-lemon', label: 'Banana Peel', fact: 'Banana peels add potassium to soil.', wrong: 'Fruit skins rot into dirt!' },
             { type: 'organic', icon: 'fas fa-bread-slice', label: 'Pizza Crust', fact: 'Bread and grains compost easily.', wrong: 'Leftover food scraps go to compost.' },
             { type: 'organic', icon: 'fas fa-tree', label: 'Twig', fact: 'Small branches add carbon to compost.', wrong: 'Yard waste is organic!' },
-
             // GARBAGE
             { type: 'garbage', icon: 'fas fa-mask', label: 'Mask', fact: 'Medical waste is hazardous.', wrong: 'Masks are mixed fabric. Trash only.' },
             { type: 'garbage', icon: 'fas fa-coffee', label: 'Coffee Cup', fact: 'Paper cups have plastic lining.', wrong: 'Cups have plastic liners. Trash.' },
@@ -619,7 +572,6 @@ void main() {
             { type: 'garbage', icon: 'fas fa-coffee', label: 'Ceramic Mug', fact: 'Ceramics do not melt like glass.', wrong: 'Ceramics ruin glass recycling batches.' },
             { type: 'garbage', icon: 'fas fa-tooth', label: 'Toothpaste', fact: 'Toothpaste tubes are mixed plastic/foil.', wrong: 'Squeeze tubes are usually trash.' }
         ];
-
         const TIPS = [
             "Rinsing your recyclables prevents contamination!",
             "Buying in bulk reduces packaging waste.",
@@ -627,10 +579,8 @@ void main() {
             "Greasy pizza boxes belong in compost, not recycling.",
             "Black plastic is often hard for machines to scan. Avoid it!"
         ];
-
         // --- HIGHSCORE STORAGE KEY ---
         const HS_KEY = 'RecycleRush_Top3';
-
         // --- STATE ---
         let state = {
             active: false,
@@ -639,13 +589,12 @@ void main() {
             lives: 3,
             speed: 1.5,
             spawnRate: 2500,
-            minSpawnRate: 500,  
+            minSpawnRate: 500,
             lastSpawn: 0,
             dragItem: null,
             pausedForFact: false,
             mouseX: 0, mouseY: 0
         };
-
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playTone(freq, type, dur) {
             if(audioCtx.state === 'suspended') audioCtx.resume();
@@ -658,52 +607,45 @@ void main() {
             osc.connect(gain); gain.connect(audioCtx.destination);
             osc.start(); osc.stop(audioCtx.currentTime + dur);
         }
-
         // --- LEADERBOARD LOGIC ---
         function getHighScores() {
             const stored = localStorage.getItem(HS_KEY);
             return stored ? JSON.parse(stored) : [];
         }
-
         function checkIsHighScore(score) {
             const scores = getHighScores();
             if (scores.length < 3) return true;
             // Check if current score is higher than the lowest on the board
             return score > scores[scores.length - 1].score;
         }
-
         function saveScore() {
             const nameInput = document.getElementById('player-name');
             let name = nameInput.value.trim().toUpperCase();
             if(!name) name = "UNK"; // Default if empty
-
             let scores = getHighScores();
             scores.push({ name: name, score: state.score });
-            
+           
             // Sort Descending
             scores.sort((a, b) => b.score - a.score);
-            
+           
             // Keep top 3
             scores = scores.slice(0, 3);
-            
+           
             localStorage.setItem(HS_KEY, JSON.stringify(scores));
-            
+           
             // Update UI
             document.getElementById('new-highscore-box').classList.add('hidden');
             renderLeaderboard('go-leaderboard-list');
             document.getElementById('gameover-leaderboard-box').classList.remove('hidden');
         }
-
         function renderLeaderboard(elementId) {
             const list = document.getElementById(elementId);
             const scores = getHighScores();
             list.innerHTML = ''; // Clear current
-
             if(scores.length === 0) {
                 list.innerHTML = '<div class="lb-row"><span style="width:100%; text-align:center">No Scores Yet</span></div>';
                 return;
             }
-
             scores.forEach((s, index) => {
                 const row = document.createElement('div');
                 row.className = 'lb-row';
@@ -711,44 +653,40 @@ void main() {
                 list.appendChild(row);
             });
         }
-
         // --- GAME LOGIC ---
-        
+       
         // Initial Load
         renderLeaderboard('menu-leaderboard-list');
-
         // This function starts the actual game (renamed from initGame)
         function initGame() {
             state.active = true;
             state.score = 0;
             state.level = 1;
             state.lives = 3;
-            state.speed = 1.5;      
-            state.spawnRate = 2500; 
+            state.speed = 1.5;
+            state.spawnRate = 2500;
             state.pausedForFact = false;
-            
+           
             updateHUD();
             document.getElementById('game-area').innerHTML = '';
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('bins-container').classList.remove('hidden');
             document.getElementById('fact-bar').classList.remove('hidden');
-            
+           
             showFact("Sort items to learn & survive!", "neutral");
             setupBins();
             requestAnimationFrame(gameLoop);
         }
-
         function setupBins() {
             document.getElementById('bin-recycle').style.background = 'linear-gradient(to bottom, #1976d2, #0d47a1)';
             document.getElementById('bin-organic').style.background = 'linear-gradient(to bottom, #388e3c, #1b5e20)';
             document.getElementById('bin-garbage').style.background = 'linear-gradient(to bottom, #616161, #212121)';
         }
-
         function updateHUD() {
             document.getElementById('score-text').innerText = state.score;
             document.getElementById('level-text').innerText = state.level;
-            
+           
             for(let i=1; i<=3; i++) {
                 const h = document.getElementById('h'+i);
                 if(i > state.lives) h.classList.add('dead');
@@ -756,41 +694,37 @@ void main() {
             }
             if(state.lives <= 0) gameOver();
         }
-
         function gameLoop(timestamp) {
             if(!state.active) return;
-            
+           
             if(!state.pausedForFact) {
-                // REMOVED: state.speed += 0.0002;   (no longer increases every frame)
-                
+                // REMOVED: state.speed += 0.0002; (no longer increases every frame)
+               
                 if(timestamp - state.lastSpawn > state.spawnRate) {
                     spawnItem();
                     state.lastSpawn = timestamp;
                     if(state.spawnRate > state.minSpawnRate) {
-                        state.spawnRate -= 60; 
+                        state.spawnRate -= 60;
                     }
                 }
-
                 document.querySelectorAll('.item-card').forEach(el => {
                     if(el !== state.dragItem) {
                         let y = parseFloat(el.style.top);
                         y += state.speed;
                         el.style.top = y + 'px';
-
                         // Check collision / Out of bounds
                         const rect = el.getBoundingClientRect();
                         let collided = false;
-
                         if(rect.bottom > window.innerHeight - 200) {
                             const bins = document.querySelectorAll('.bin');
                             bins.forEach(bin => {
                                 if(collided) return;
                                 const binRect = bin.getBoundingClientRect();
                                 const itemCenterX = rect.left + (rect.width / 2);
-                                
+                               
                                 if(itemCenterX > binRect.left && itemCenterX < binRect.right && rect.bottom > binRect.top + 20) {
                                     collided = true;
-                                    
+                                   
                                     if(bin.dataset.type === el.dataset.type) {
                                         success(el);
                                     } else {
@@ -800,27 +734,24 @@ void main() {
                                 }
                             });
                         }
-
-                        if(!collided && y > window.innerHeight + 100) { 
-                            el.remove(); 
-                            handleMistake("Missed one!"); 
+                        if(!collided && y > window.innerHeight + 100) {
+                            el.remove();
+                            handleMistake("Missed one!");
                         }
                     }
                 });
             }
             requestAnimationFrame(gameLoop);
         }
-
         function spawnItem() {
             const data = ITEMS[Math.floor(Math.random()*ITEMS.length)];
             const el = document.createElement('div');
             el.className = 'item-card';
-            
+           
             let color = '#333';
             if(data.type === 'recycle') color = '#1976d2';
             if(data.type === 'organic') color = '#388e3c';
             if(data.type === 'garbage') color = '#616161';
-
             el.innerHTML = `<i class="item-icon ${data.icon}" style="color:${color}"></i>
                             <div class="item-label" style="background:${color}">${data.label}</div>`;
             el.dataset.type = data.type;
@@ -828,10 +759,9 @@ void main() {
             el.dataset.wrong = data.wrong;
             el.style.left = (Math.random() * (window.innerWidth - 120) + 60) + 'px';
             el.style.top = '-120px';
-
             const startDrag = (e) => {
                 if(!state.active || state.pausedForFact) return;
-                e.preventDefault(); 
+                e.preventDefault();
                 state.dragItem = el;
                 el.classList.add('dragging');
                 moveDrag(e);
@@ -840,33 +770,29 @@ void main() {
             el.addEventListener('touchstart', startDrag, {passive:false});
             document.getElementById('game-area').appendChild(el);
         }
-
         const moveDrag = (e) => {
             const x = e.touches ? e.touches[0].clientX : e.clientX;
             const y = e.touches ? e.touches[0].clientY : e.clientY;
             state.mouseX = x; state.mouseY = y;
-
             if(state.dragItem) {
                 state.dragItem.style.left = x + 'px';
                 state.dragItem.style.top = y + 'px';
-                
+               
                 // Hide original item during drag visual (CSS handles pointer-events usually, but here we keep it simple)
                 const bins = document.querySelectorAll('.bin');
                 bins.forEach(b=>b.classList.remove('highlight'));
-                
+               
                 // Simple hit test for highlight
                 const below = document.elementFromPoint(x,y);
                 if(below && below.closest('.bin')) below.closest('.bin').classList.add('highlight');
             }
         }
-
         const endDrag = (e) => {
             if(!state.dragItem) return;
-            
+           
             // Check what we dropped on
             const below = document.elementFromPoint(state.mouseX, state.mouseY);
             const bin = below ? below.closest('.bin') : null;
-
             if(bin) {
                 if(bin.dataset.type === state.dragItem.dataset.type) {
                     success(state.dragItem);
@@ -877,20 +803,18 @@ void main() {
             } else {
                 state.dragItem.classList.remove('dragging');
             }
-            
+           
             state.dragItem = null;
             document.querySelectorAll('.bin').forEach(b=>b.classList.remove('highlight'));
         }
-
         window.addEventListener('mousemove', moveDrag);
         window.addEventListener('mouseup', endDrag);
         window.addEventListener('touchmove', moveDrag, {passive:false});
         window.addEventListener('touchend', endDrag);
-
         function success(el) {
             playTone(600, 'sine', 0.1);
             state.score += 10;
-            
+           
             // Floating text
             const float = document.createElement('div');
             float.className = 'floating-text';
@@ -899,24 +823,21 @@ void main() {
             float.style.top = state.mouseY + 'px';
             document.body.appendChild(float);
             setTimeout(()=>float.remove(), 800);
-
             // Level up every 100 points
             if(state.score > 0 && state.score % 100 === 0) {
                 state.level++;
                 playTone(800, 'square', 0.3);
-                
+               
                 // MODIFIED: increase speed every 2 levels
                 if (state.level % 2 === 0) {
                     state.speed += 0.1; // small boost every two levels
                 }
             }
-
             // Show good fact occasionally
             if(Math.random() > 0.7) showFact(el.dataset.fact, 'good');
-            
+           
             updateHUD();
         }
-
         function handleMistake(msg) {
             playTone(150, 'sawtooth', 0.3);
             state.lives--;
@@ -926,45 +847,40 @@ void main() {
                 document.body.classList.remove('shake');
                 document.getElementById('damage-flash').style.opacity = 0;
             }, 400);
-            
+           
             showFact(msg, 'bad');
             updateHUD();
         }
-
         function showFact(text, type) {
             const bar = document.getElementById('fact-bar');
             const txt = document.getElementById('fact-text');
             const icon = document.getElementById('fact-icon');
-            
+           
             bar.className = ''; // Reset
             if(type === 'bad') bar.classList.add('fact-bad');
-            
+           
             icon.className = type === 'bad' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
             txt.innerText = text;
             bar.classList.remove('hidden');
-
             if(type === 'bad') {
                 state.pausedForFact = true;
                 setTimeout(() => { state.pausedForFact = false; }, 1500);
             }
         }
-
         function gameOver() {
             state.active = false;
             document.getElementById('bins-container').classList.add('hidden');
             document.getElementById('fact-bar').classList.add('hidden');
             document.getElementById('final-score').innerText = state.score;
             document.getElementById('end-tip').innerText = TIPS[Math.floor(Math.random()*TIPS.length)];
-            
+           
             const goScreen = document.getElementById('game-over-screen');
             goScreen.classList.remove('hidden');
-
             // --- LEADERBOARD CHECK ---
             const isHigh = checkIsHighScore(state.score);
             const inputNameBox = document.getElementById('new-highscore-box');
             const leaderboardBox = document.getElementById('gameover-leaderboard-box');
             const nameInput = document.getElementById('player-name');
-
             if(isHigh && state.score > 0) {
                 // Show Input, Hide List
                 inputNameBox.classList.remove('hidden');
@@ -978,13 +894,11 @@ void main() {
                 leaderboardBox.classList.remove('hidden');
             }
         }
-
         function showMenu() {
             renderLeaderboard('menu-leaderboard-list');
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('menu-screen').classList.remove('hidden');
         }
-
         // --- LOADING SCREEN WEBGL ---
         function startLoadingAnimation(canvas) {
             const gl = canvas.getContext('webgl2');
@@ -992,16 +906,13 @@ void main() {
                 console.error('WebGL2 not supported');
                 return () => {};
             }
-
             const vertexSrc = `#version 300 es
                 precision highp float;
                 in vec4 position;
                 void main() {
                     gl_Position = position;
                 }`;
-
             const fragmentSrc = document.getElementById('loading-shader').textContent;
-
             function compileShader(gl, source, type) {
                 const shader = gl.createShader(type);
                 gl.shaderSource(shader, source);
@@ -1013,11 +924,9 @@ void main() {
                 }
                 return shader;
             }
-
             const vs = compileShader(gl, vertexSrc, gl.VERTEX_SHADER);
             const fs = compileShader(gl, fragmentSrc, gl.FRAGMENT_SHADER);
             if (!vs || !fs) return () => {};
-
             const program = gl.createProgram();
             gl.attachShader(program, vs);
             gl.attachShader(program, fs);
@@ -1026,30 +935,24 @@ void main() {
                 console.error(gl.getProgramInfoLog(program));
                 return () => {};
             }
-
             const vertices = new Float32Array([-1, 1, -1, -1, 1, 1, 1, -1]);
             const buffer = gl.createBuffer();
             gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
             gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-
             const positionLoc = gl.getAttribLocation(program, 'position');
             gl.enableVertexAttribArray(positionLoc);
             gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
-
             const timeLoc = gl.getUniformLocation(program, 'time');
             const resolutionLoc = gl.getUniformLocation(program, 'resolution');
             const moveLoc = gl.getUniformLocation(program, 'move');
             const zoomLoc = gl.getUniformLocation(program, 'zoom');
             const wheelLoc = gl.getUniformLocation(program, 'wheel');
-
             gl.useProgram(program);
             gl.uniform2f(moveLoc, 0, 0);
             gl.uniform1f(zoomLoc, 0);
             gl.uniform2f(wheelLoc, 0, 0);
-
             let animationFrame = null;
             let startTime = performance.now();
-
             function resizeCanvas() {
                 const displayWidth = window.innerWidth;
                 const displayHeight = window.innerHeight;
@@ -1059,23 +962,17 @@ void main() {
                     gl.viewport(0, 0, displayWidth, displayHeight);
                 }
             }
-
             function render(now) {
                 resizeCanvas();
                 gl.clearColor(0, 0, 0, 1);
                 gl.clear(gl.COLOR_BUFFER_BIT);
-
                 const time = (now - startTime) * 0.001; // seconds
                 gl.uniform1f(timeLoc, time);
                 gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
-
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
                 animationFrame = requestAnimationFrame(render);
             }
-
             animationFrame = requestAnimationFrame(render);
-
             return function stop() {
                 if (animationFrame) {
                     cancelAnimationFrame(animationFrame);
@@ -1087,17 +984,14 @@ void main() {
                 gl.deleteBuffer(buffer);
             };
         }
-
         // --- New function called by PLAY button ---
         function startWithLoading() {
             // Hide menu, show loading
             document.getElementById('menu-screen').classList.add('hidden');
             const loadingScreen = document.getElementById('loading-screen');
             loadingScreen.classList.remove('hidden');
-
             const canvas = document.getElementById('loading-canvas');
             const stopLoading = startLoadingAnimation(canvas);
-
             // Wait at least 5 seconds, then start the actual game
             setTimeout(() => {
                 stopLoading();
@@ -1105,9 +999,8 @@ void main() {
                 initGame(); // original game start
             }, 5000);
         }
-
         // Initial render of menu leaderboard
         renderLeaderboard('menu-leaderboard-list');
     </script>
 </body>
-</html>
+</html> Where can I make my own website using this game?
